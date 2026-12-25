@@ -1,0 +1,44 @@
+name: MDT-PQC 100M research benchmark
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mdt-pqc-100m
+  cancel-in-progress: false
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [performance, balanced]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: v4.0.0-alpha.1
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.24.0'
+      - run: npm test
+        working-directory: v4-alpha
+      - name: Run and verify 100 million round trips
+        working-directory: v4-alpha
+        env:
+          PROFILE: ${{ matrix.profile }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          node benchmark/bench.mjs 100000000 4 "$PROFILE" "results/$PROFILE-100m.json" | tee "results/$PROFILE-100m.log"
+          node -e 'const r=require("./results/"+process.env.PROFILE+"-100m.json"); if(r.processed!==100000000 || r.errors!==0 || r.mode!==process.env.PROFILE)process.exit(1)'
+      - name: Archive evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mdt-pqc-100m-${{ matrix.profile }}
+          path: v4-alpha/results/
+          if-no-files-found: error
+          retention-days: 30
