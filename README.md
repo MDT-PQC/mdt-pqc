@@ -16,9 +16,7 @@ Research project created by Fernando (Nando) Bueno — [@SkylineNando](https://g
 
 | Version | Research milestone |
 |---|---|
-| 1.0.0 | Initial proof of concept; simulated KEM, not post-quantum protection. |
-| 2.0.0 (AXIOM-PQC) | Native ML-KEM/ML-DSA; experimental removal of TOTP from key derivation. |
-| 3.0.0 | Native post-quantum primitives with TOTP restored in key derivation and GitHub research package. |
+| 3.0.0 | First official MDT-PQC version: native post-quantum primitives with TOTP integrated into key derivation. |
 | 3.1.0 | Parallel processing and one-million-message benchmark. |
 | 3.2.0 | Independent temporal roots, coordinated rotation and certified one-time prekeys. |
 | 3.3.0 | Batched Merkle-authenticated prekeys, bounded parallel sealing and replay-cache improvements. |
@@ -36,7 +34,7 @@ Run the latest standalone with Node.js 24.7+:
 node standalone-v3.3.0.mjs "Hello MDT-PQC"
 ```
 
-The complete historical archives (including the modular 1.0 and 2.0 projects, full 3.x source trees, and benchmark evidence) are pending upload. The standalone files do not include the full test suites or UI.
+The complete official MDT-PQC 3.x source archives and benchmark evidence are pending upload. The standalone files do not include the full test suites or UI.
 
 ## Recorded v3.3 benchmark
 
