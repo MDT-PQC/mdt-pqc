@@ -57,3 +57,13 @@ Copyright 2026 Fernando Bueno (SkylineNando). Original MDT-PQC code is licensed 
 ## Releases and continuous integration
 
 [Research releases](https://github.com/MDT-PQC/mdt-pqc/releases) preserve the original version-specific archives. [GitHub Actions](https://github.com/MDT-PQC/mdt-pqc/actions) runs the current regression suite on Node.js 24 for pushes and pull requests to main, and can be run manually. The million-message benchmark is separate.
+
+
+## MDT-PQC 4.0.0-alpha.1 — Research preview
+
+The [v4-alpha/](v4-alpha/) experimental implementation preserves the 3.3 Ultra profile and adds bounded, authenticated Balanced and Performance sessions using ML-KEM-768 + X25519, independent temporal secrets with TOTP and full HMAC binding, contextual HKDF and AES-256-GCM with replay protection. Session profiles trade per-message encapsulation for periodic explicit rekeying; they do not provide identical guarantees to Ultra.
+
+Local tests: 72/72 passed, including 5,000 malformed-input mutations. A synthetic 256-byte, 4-worker, one-million-message Performance run completed in 33.24 s (~30,087 messages/s), with 162.05 MiB peak sampled RSS and zero processing failures. No network or persistence was benchmarked. See [benchmark methodology and results](v4-alpha/docs/BENCHMARKS.md), [security limitations](v4-alpha/docs/SECURITY.md), and [specification](v4-alpha/docs/SPECIFICATION.md).
+
+The alpha is not independently audited and is not suitable for sensitive production use. Formal verification, distributed post-compromise recovery, and longer endurance testing remain open work.
+
