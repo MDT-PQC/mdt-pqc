@@ -1,0 +1,38 @@
+theory MDT42_Temporal_Leak
+begin
+builtins: symmetric-encryption
+functions: factor/3, kdf/1, otp/2, fullmac/2
+
+// Ideal authenticated setup. Deliberately leak all local session inputs.
+// One packet per fresh session; the independent factor remains hidden.
+rule Setup:
+ [ Fr(~sid), Fr(~chain), Fr(~totp), Fr(~epoch), Fr(~seed), Fr(~slot), Fr(~msg) ]
+ --[ Secret(~msg) ]->
+ [ Sender(~sid,~chain,~totp,~epoch,~seed,~slot,~msg),
+   Receiver(~sid,~chain,~totp,~epoch,~seed,~slot),
+   Out(<~sid,~chain,~totp,~epoch,~seed,~slot>) ]
+
+rule Send:
+ let key = kdf(<chain,otp(t,slot),fullmac(t,slot),e,factor(seed,sid,slot)>)
+ in
+ [ Sender(sid,chain,t,e,seed,slot,msg) ]
+ --[ Sent(sid,msg) ]->
+ [ Out(<sid,senc(<sid,msg>,key)>) ]
+
+rule Receive:
+ let key = kdf(<chain,otp(t,slot),fullmac(t,slot),e,factor(seed,sid,slot)>)
+ in
+ [ Receiver(sid,chain,t,e,seed,slot),
+   In(<sid,senc(<sid,msg>,key)>) ]
+ --[ Accepted(sid,msg) ]-> []
+
+lemma executable:
+ exists-trace
+ "Ex sid m #i #j. Sent(sid,m)@i & Accepted(sid,m)@j & i<j"
+lemma secrecy:
+ "All m #i. Secret(m)@i ==> not (Ex #j. K(m)@j)"
+lemma authenticity:
+ "All sid m #j. Accepted(sid,m)@j ==> (Ex #i. Sent(sid,m)@i & i<j)"
+lemma one_accept:
+ "All sid m n #i #j. Accepted(sid,m)@i & Accepted(sid,n)@j ==> #i=#j"
+end

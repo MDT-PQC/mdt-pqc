@@ -1,0 +1,22 @@
+(* Ideal authenticated setup, one packet per session. Local inputs leaked,
+   independent factor seed and output not leaked. Not a full handshake model. *)
+free net: channel.
+free secret: bitstring [private].
+fun otp(bitstring,bitstring): bitstring.
+fun fullmac(bitstring,bitstring): bitstring.
+fun factor(bitstring,bitstring,bitstring): bitstring.
+fun kdf(bitstring,bitstring,bitstring,bitstring,bitstring): bitstring.
+fun seal(bitstring,bitstring,bitstring): bitstring.
+reduc forall m:bitstring,k:bitstring,a:bitstring; openmsg(seal(m,k,a),k,a) = m.
+event sent(bitstring,bitstring).
+event accepted(bitstring,bitstring).
+query attacker(secret).
+query sid:bitstring,m:bitstring; inj-event(accepted(sid,m)) ==> inj-event(sent(sid,m)).
+query sid:bitstring,m:bitstring; event(accepted(sid,m)).
+process
+ ! (new sid:bitstring; new chain:bitstring; new t:bitstring;
+    new e:bitstring; new seed:bitstring; new slot:bitstring;
+    let key = kdf(chain,otp(t,slot),fullmac(t,slot),e,factor(seed,sid,slot)) in
+    out(net,(sid,chain,t,e,slot));
+    ( (event sent(sid,secret); out(net,seal(secret,key,sid)))
+    | (in(net,c:bitstring); let m = openmsg(c,key,sid) in event accepted(sid,m)) ))

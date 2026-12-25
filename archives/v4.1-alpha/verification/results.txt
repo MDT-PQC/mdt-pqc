@@ -1,0 +1,124 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> mdt-pqc-research@4.1.0-alpha.1 verify
+> node verification/model.mjs && node verification/math.mjs
+
+{
+  "normal": {
+    "passed": true,
+    "states": 290,
+    "transitions": 3770,
+    "accepted": 122,
+    "rekeys": 22
+  },
+  "mutants": {
+    "unauthenticated-ack": {
+      "passed": false,
+      "violation": "generation/authentication",
+      "trace": [
+        {
+          "k": "forged-ack"
+        }
+      ],
+      "states": 3,
+      "transitions": 9
+    },
+    "replay": {
+      "passed": false,
+      "violation": "replay or retired generation",
+      "trace": [
+        {
+          "k": "request"
+        },
+        {
+          "k": "offer"
+        },
+        {
+          "k": "response"
+        },
+        {
+          "k": "ack"
+        },
+        {
+          "k": "send"
+        },
+        {
+          "k": "deliver",
+          "g": 1
+        },
+        {
+          "k": "deliver",
+          "g": 1
+        }
+      ],
+      "states": 23,
+      "transitions": 219
+    },
+    "retired": {
+      "passed": false,
+      "violation": "replay or retired generation",
+      "trace": [
+        {
+          "k": "request"
+        },
+        {
+          "k": "offer"
+        },
+        {
+          "k": "response"
+        },
+        {
+          "k": "ack"
+        },
+        {
+          "k": "request"
+        },
+        {
+          "k": "offer"
+        },
+        {
+          "k": "response"
+        },
+        {
+          "k": "send"
+        },
+        {
+          "k": "retire"
+        },
+        {
+          "k": "deliver",
+          "g": 1
+        }
+      ],
+      "states": 54,
+      "transitions": 466
+    }
+  },
+  "scope": "Three generations, one message identifier per generation, ideal authentication, explicit retirement, loss as no-op. No secrecy, timing, liveness, concurrent direction, or implementation proof."
+}
+{
+  "totpDigits": 6,
+  "maximumUniformCodeEntropyBits": 19.931568569324174,
+  "idealClassicalCodeGuess": {
+    "oneTry": 0.000001,
+    "millionDistinctTries": 1
+  },
+  "idealIndependent256BitKeyGuess": {
+    "trials": 1000000,
+    "upperBound": 8.636168555094445e-72
+  },
+  "idealSingleTagGuessUnionBound": {
+    "trials": 1000000,
+    "upperBound": 2.9387358770557188e-33
+  },
+  "handshakeBytes": 12733,
+  "amortizedHandshakeBytes": {
+    "balanced256": 49.73828125,
+    "performance4096": 3.108642578125
+  },
+  "payload256": {
+    "noPadDataBytes": 390,
+    "pad512DataBytes": 642
+  },
+  "scope": "Ideal uniform key/tag guessing, not total AEAD, KEM, HKDF or full-protocol security, no quantum resource claims. Conditional factor isolation must be real."
+}

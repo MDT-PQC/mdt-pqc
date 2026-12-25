@@ -1,0 +1,12 @@
+[package]
+name = "mdt-pqc-native"
+version = "4.2.0-alpha.1"
+edition = "2021"
+rust-version = "1.85"
+license = "Apache-2.0"
+build = "build.rs"
+[lib]
+name = "mdt_pqc_native"
+[profile.release]
+lto = true
+codegen-units = 1

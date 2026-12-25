@@ -1,0 +1,15 @@
+test_bad_scope (test_factor.FactorTests.test_bad_scope) ... ok
+test_bound_capacity (test_factor.FactorTests.test_bound_capacity) ... ok
+test_clock_rollback (test_factor.FactorTests.test_clock_rollback) ... ok
+test_expired (test_factor.FactorTests.test_expired) ... ok
+test_invalid_command (test_factor.FactorTests.test_invalid_command) ... ok
+test_no_packet_without_session (test_factor.FactorTests.test_no_packet_without_session) ... ok
+test_rate (test_factor.FactorTests.test_rate) ... ok
+test_real_separate_process_and_uid_denial (test_factor.FactorTests.test_real_separate_process_and_uid_denial) ... skipped 'AF_UNIX blocked by execution sandbox'
+test_scoped (test_factor.FactorTests.test_scoped) ... ok
+test_seed_permissions (test_factor.FactorTests.test_seed_permissions) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.001s
+
+OK (skipped=1)

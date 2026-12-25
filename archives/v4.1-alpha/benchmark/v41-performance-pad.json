@@ -1,0 +1,23 @@
+{
+  "version": "4.1",
+  "profile": "performance",
+  "pad": true,
+  "requested": 100000,
+  "processed": 100000,
+  "errors": 0,
+  "threads": 4,
+  "seconds": 5.048663074,
+  "messagesPerSecond": 19807.223919335756,
+  "cpuSeconds": 22.188946,
+  "cpuPercent": 439.5014219560495,
+  "peakSampledRssMiB": 168.30078125,
+  "maxSampledWorkerHeapMiB": 15.653327941894531,
+  "dataBytesPerMessage": 642,
+  "handshakes": 28,
+  "serializedHandshakeBytesPerMessage": 3.56524,
+  "payloadBytes": 256,
+  "node": "v24.24.0",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "availableParallelism": 9,
+  "notes": "Synthetic fixed wall clock, real monotonic clock; in-process wire round trips; no OS network/disk; elapsed includes handshakes; sampled RSS; 4.0 lacks serialized handshake and external factor."
+}

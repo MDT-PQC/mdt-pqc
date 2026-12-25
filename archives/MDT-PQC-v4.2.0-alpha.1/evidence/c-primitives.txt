@@ -1,0 +1,9 @@
+AES-256-GCM known-answer and tamper passed
+HKDF RFC5869 vector passed
+KEM 1 DER: 1206 bytes
+KEM 1 passed (1088-byte ciphertext)
+KEM 2 DER: 44 bytes
+KEM 2 passed (32-byte ciphertext)
+signature 3 passed (3309 bytes)
+signature 4 passed (64 bytes)
+all C primitive checks passed

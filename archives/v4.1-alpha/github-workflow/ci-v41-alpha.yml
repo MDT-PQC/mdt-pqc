@@ -1,0 +1,26 @@
+name: MDT-PQC 4.1 alpha regression
+on:
+  push:
+    branches: [main]
+    paths: ['v4.1-alpha/**', '.github/workflows/ci-v41-alpha.yml']
+  pull_request:
+    branches: [main]
+    paths: ['v4.1-alpha/**', '.github/workflows/ci-v41-alpha.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.24.0'
+      - run: npm test
+        working-directory: v4.1-alpha
+      - run: npm run verify
+        working-directory: v4.1-alpha

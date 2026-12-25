@@ -1,0 +1,17 @@
+[Unit]
+Description=MDT-PQC experimental isolated temporal factor
+[Service]
+User=mdt-factor
+Group=mdt-client
+EnvironmentFile=/etc/mdt-factor/config
+RuntimeDirectory=mdt-factor
+RuntimeDirectoryMode=0750
+ExecStart=/usr/bin/python3 /opt/mdt-pqc/factor/service.py --socket /run/mdt-factor/factor.sock --seed-file /etc/mdt-factor/seed --allow-uid ${MDT_CLIENT_UID}
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+RestrictAddressFamilies=AF_UNIX
+LimitCORE=0
+[Install]
+WantedBy=multi-user.target

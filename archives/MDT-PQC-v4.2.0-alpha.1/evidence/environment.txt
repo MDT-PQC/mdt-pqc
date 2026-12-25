@@ -1,0 +1,5 @@
+C primitive checks and Python policy tests executed locally.
+Rust compiler/cargo: unavailable; Rust sources not compiled or executed.
+Tamarin/ProVerif: unavailable; candidate models not parsed or proved.
+AF_UNIX: socket creation denied by sandbox; integration test skipped.
+No benchmark, external audit, formal verification result, or million-message result in 4.2.
