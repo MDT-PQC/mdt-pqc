@@ -52,4 +52,8 @@ Please report suspected vulnerabilities privately to the maintainer. No producti
 
 ## License
 
-No new open-source license has been selected. Licensing remains pending the author's decision.
+Copyright 2026 Fernando Bueno (SkylineNando). Original MDT-PQC code is licensed under [Apache License 2.0](LICENSE). Third-party material remains subject to its applicable notices and licenses. Historical ZIP packages are preserved unchanged; this repository-level licensing decision supersedes pending-license statements for original MDT-PQC code.
+
+## Releases and continuous integration
+
+[Research releases](https://github.com/MDT-PQC/mdt-pqc/releases) preserve the original version-specific archives. [GitHub Actions](https://github.com/MDT-PQC/mdt-pqc/actions) runs the current regression suite on Node.js 24 for pushes and pull requests to main, and can be run manually. The million-message benchmark is separate.
