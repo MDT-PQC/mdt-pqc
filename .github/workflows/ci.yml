@@ -1,0 +1,36 @@
+name: MDT-PQC regression tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    name: Node.js 24 - security regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+      - name: Show environment
+        run: node -p 'process.versions'
+      - name: Check archived standalone syntax
+        run: |
+          for file in standalone-v3.*.mjs; do
+            node --check "$file"
+          done
+      - name: Run current security and protocol tests
+        working-directory: current
+        run: npm test
