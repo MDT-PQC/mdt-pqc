@@ -1,0 +1,71 @@
+name: MDT-PQC 4.2 formal research - Tamarin and ProVerif
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PROJECT: research/mdt42-formal
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        solver: [tamarin, proverif]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Materialize candidate models and record source hashes
+        run: bash "$PROJECT/setup.sh"
+      - name: Install Tamarin from official Homebrew tap
+        if: matrix.solver == 'tamarin'
+        shell: bash
+        run: |
+          set -euo pipefail
+          eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          brew install tamarin-prover/tap/tamarin-prover 2>&1 | tee "$PROJECT/evidence/formal/install-tamarin.log"
+          tamarin-prover --version 2>&1 | tee "$PROJECT/evidence/formal/tamarin-package-version.txt"
+          maude --version 2>&1 | tee "$PROJECT/evidence/formal/maude-version.txt"
+      - name: Install ProVerif 2.05 from opam
+        if: matrix.solver == 'proverif'
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            sudo apt-get update
+            sudo apt-get install -y opam ocaml pkg-config libgtk2.0-dev m4
+            opam init --disable-sandboxing --bare -y
+            opam switch create mdt ocaml-system -y
+            opam install proverif.2.05 -y
+            opam list --switch=mdt
+          } 2>&1 | tee "$PROJECT/evidence/formal/install-proverif.log"
+      - name: Execute symbolic models and compare expected verdicts
+        shell: bash
+        env:
+          SOLVER: ${{ matrix.solver }}
+        run: |
+          set -euo pipefail
+          if [ "$SOLVER" = tamarin ]; then
+            eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          else
+            eval "$(opam env --switch=mdt)"
+          fi
+          cd "$PROJECT"
+          code=0
+          bash scripts/formal-results.sh "$SOLVER" 2>&1 | tee evidence/formal/check-verdicts.txt || code=$?
+          {
+            echo "## $SOLVER — candidate model results"
+            echo 'Not a proof of the complete MDT-PQC protocol or Rust implementation.'
+            echo '~~~text'
+            cat evidence/formal/check-verdicts.txt
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: formal-${{ matrix.solver }}-transcripts
+          path: ${{ env.PROJECT }}/evidence/formal/
+          retention-days: 90
