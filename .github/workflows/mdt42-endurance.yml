@@ -1,0 +1,126 @@
+name: MDT-PQC 4.2 endurance - 72h - TOTP A/B
+on:
+  workflow_dispatch:
+    inputs:
+      full_run:
+        description: "Run full 72h accumulated load after smoke passes (false = smoke only)"
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: mdt42-endurance
+  cancel-in-progress: false
+env:
+  PROJECT: research/mdt42-endurance
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    timeout-minutes: 20
+    outputs:
+      matrix: ${{ steps.config.outputs.matrix }}
+      seconds: ${{ steps.config.outputs.seconds }}
+      stages: ${{ steps.config.outputs.stages }}
+      target: ${{ steps.config.outputs.target }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: apt-get update && apt-get install -y gcc make libssl-dev openssl rustc cargo python3
+      - name: Materialize verified research harness
+        run: bash research/mdt42-endurance/setup.sh
+      - name: Regression and actual binary smoke
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$PROJECT"
+          mkdir -p preflight
+          bash scripts/validate.sh 2>&1 | tee preflight/regression.log
+          python3 scripts/run_phase.py --stage 1 --seconds 10 --output preflight/endurance-phase-1
+          python3 scripts/aggregate.py --input preflight --output preflight/report --stages 1 --seconds 10 --target-per-mode 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: endurance-preflight
+          path: ${{ env.PROJECT }}/preflight/
+      - name: Configure experiment
+        id: config
+        shell: bash
+        env:
+          FULL: ${{ inputs.full_run }}
+        run: |
+          if [ "$FULL" = true ]; then
+            echo 'matrix=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]' >> "$GITHUB_OUTPUT"
+            echo 'seconds=8100' >> "$GITHUB_OUTPUT"
+            echo 'stages=16' >> "$GITHUB_OUTPUT"
+            echo 'target=50000000' >> "$GITHUB_OUTPUT"
+          else
+            echo 'matrix=[1]' >> "$GITHUB_OUTPUT"
+            echo 'seconds=15' >> "$GITHUB_OUTPUT"
+            echo 'stages=1' >> "$GITHUB_OUTPUT"
+            echo 'target=1' >> "$GITHUB_OUTPUT"
+          fi
+  endurance:
+    needs: preflight
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        stage: ${{ fromJSON(needs.preflight.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: apt-get update && apt-get install -y gcc make libssl-dev openssl rustc cargo python3
+      - name: Materialize verified research harness
+        run: bash research/mdt42-endurance/setup.sh
+      - name: Timed native A/B phase
+        env:
+          STAGE: ${{ matrix.stage }}
+          SECONDS_PER_MODE: ${{ needs.preflight.outputs.seconds }}
+        run: |
+          cd "$PROJECT"
+          python3 scripts/run_phase.py --stage "$STAGE" --seconds "$SECONDS_PER_MODE" --output phase
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: endurance-phase-${{ matrix.stage }}
+          path: ${{ env.PROJECT }}/phase/
+          retention-days: 90
+  report:
+    needs: [preflight, endurance]
+    if: ${{ always() && needs.preflight.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Materialize verified research harness
+        run: bash research/mdt42-endurance/setup.sh
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: endurance-phase-*
+          path: phases
+      - name: Aggregate and publish job summary, including failures
+        shell: bash
+        env:
+          STAGES: ${{ needs.preflight.outputs.stages }}
+          SECONDS_PER_MODE: ${{ needs.preflight.outputs.seconds }}
+          TARGET: ${{ needs.preflight.outputs.target }}
+        run: |
+          code=0
+          python3 "$PROJECT/scripts/aggregate.py" --input phases --output report --stages "$STAGES" --seconds "$SECONDS_PER_MODE" --target-per-mode "$TARGET" || code=$?
+          if [ -f report/REPORT.md ]; then cat report/REPORT.md >> "$GITHUB_STEP_SUMMARY"; fi
+          exit "$code"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: endurance-final-report
+          path: report/
+          retention-days: 90
