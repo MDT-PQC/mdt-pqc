@@ -67,3 +67,14 @@ Local tests: 72/72 passed, including 5,000 malformed-input mutations. A syntheti
 
 The alpha is not independently audited and is not suitable for sensitive production use. Formal verification, distributed post-compromise recovery, and longer endurance testing remain open work.
 
+
+## MDT-PQC 4.1.0-alpha.1 and 4.2.0-alpha.1 — Research previews
+
+| Version | Research milestone | Source | Release |
+|---|---|---|---|
+| 4.1.0-alpha.1 | Directional session renewal, temporal factor interface, ratchet and bounded reordering; 97 local regression tests passed. | [4.1 code and evidence](archives/v4.1-alpha/) | [Release](https://github.com/MDT-PQC/mdt-pqc/releases/tag/v4.1.0-alpha.1) |
+| 4.2.0-alpha.1 | Rust research core, OpenSSL 3.5 C backend, isolated extra temporal factor, candidate Tamarin/ProVerif models. | [4.2 code and evidence](archives/MDT-PQC-v4.2.0-alpha.1/) | [Release](https://github.com/MDT-PQC/mdt-pqc/releases/tag/v4.2.0-alpha.1) |
+
+Both preserve the four research pillars: real hybrid encapsulation, TOTP-integrated temporal derivation, contextual HKDF-SHA256, and authenticated AES-256-GCM. The session profiles encapsulate at rekey, not on every packet. The releases point to archival repository snapshots; version-specific source directories and checksums are included. No production security claim is made.
+
+[Separate GitHub Actions research CI](https://github.com/MDT-PQC/mdt-pqc/actions/workflows/ci-v41-v42-alpha.yml) checks 4.1 and builds/tests 4.2. Candidate formal models remain unproved until solver results are independently checked; 4.2 has no recorded million-message or 72-hour benchmark. Review the release notes and evidence before drawing conclusions.
