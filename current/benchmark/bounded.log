@@ -1,0 +1,5 @@
+{"status":"running","count":6144,"seconds":10.019463111999999,"rssMiB":250.97265625,"peakRSSMiB":250.97265625,"heapMiB":72.45500946044922,"cores":3.276940553898214,"rotations":0,"failure":null}
+{"status":"running","count":13312,"seconds":20.019766095999998,"rssMiB":252.71484375,"peakRSSMiB":252.71484375,"heapMiB":73.99614715576172,"cores":3.3122426946461165,"rotations":0,"failure":null}
+{"status":"running","count":20992,"seconds":30.019932741,"rssMiB":253.8984375,"peakRSSMiB":253.8984375,"heapMiB":76.09603118896484,"cores":3.332203335132049,"rotations":0,"failure":null}
+{"status":"running","count":30144,"seconds":40.020241899,"rssMiB":230.2265625,"peakRSSMiB":253.8984375,"heapMiB":84.80976867675781,"cores":3.2822008005724275,"rotations":0,"failure":null}
+{"status":"complete","count":32000,"seconds":43.267048234,"rssMiB":221.97265625,"peakRSSMiB":253.8984375,"heapMiB":87.21014404296875,"cores":3.1630860801928953,"rotations":0,"failure":null}

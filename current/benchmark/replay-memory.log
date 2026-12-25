@@ -1,0 +1,26 @@
+[
+  {
+    type: '32',
+    N: 200000,
+    heapDeltaMiB: 89.92890930175781,
+    replays: 100
+  },
+  {
+    type: '33',
+    N: 200000,
+    heapDeltaMiB: 77.6243896484375,
+    replays: 100
+  },
+  {
+    type: '33',
+    N: 200000,
+    heapDeltaMiB: 77.7094497680664,
+    replays: 100
+  },
+  {
+    type: '32',
+    N: 200000,
+    heapDeltaMiB: 89.89012145996094,
+    replays: 100
+  }
+]

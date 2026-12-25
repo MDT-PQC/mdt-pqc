@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you reference this experimental protocol, please cite the research snapshot."
+title: "MDT-PQC: Multidimensional Temporal Post-Quantum Cryptography"
+type: software
+authors:
+  - family-names: Bueno
+    given-names: Fernando
+version: 3.3.0
+abstract: "Experimental hybrid post-quantum messaging protocol with temporal key derivation and authenticated encryption. Not independently audited."

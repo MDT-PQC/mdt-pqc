@@ -34,7 +34,7 @@ Run the latest standalone with Node.js 24.7+:
 node standalone-v3.3.0.mjs "Hello MDT-PQC"
 ```
 
-The complete official MDT-PQC 3.x source archives and benchmark evidence are pending upload. The standalone files do not include the full test suites or UI.
+The full official 3.x archives and benchmark evidence are in [archives/](archives/). The latest modular source, test suite, UI and technical documentation are in [current/](current/). The standalone files do not include the full test suites or UI. Original package checksums are in [archives/SHA256SUMS.txt](archives/SHA256SUMS.txt).
 
 ## Recorded v3.3 benchmark
 

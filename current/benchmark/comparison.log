@@ -1,0 +1,88 @@
+{
+  version: '32',
+  n: 2500,
+  count: 2500,
+  batches: 2500,
+  seconds: 16.303115674,
+  rate: 153.34492191495445,
+  cpuMsPerMessage: 5.6958204,
+  certBytesPerMessage: 4730,
+  wireBytesPerMessage: 4936,
+  totalBytesPerMessage: 9666,
+  rssStartMiB: 40.56640625,
+  rssMiB: 69.34375,
+  peakRSSMiB: 69.6796875,
+  postGCRSSMiB: 69.34375,
+  pending: 0
+}
+{
+  version: '33',
+  n: 2500,
+  count: 2500,
+  batches: 79,
+  seconds: 9.466398854000001,
+  rate: 264.09197822291543,
+  cpuMsPerMessage: 3.3621792,
+  certBytesPerMessage: 1368.758,
+  wireBytesPerMessage: 4936,
+  totalBytesPerMessage: 6304.758,
+  rssStartMiB: 40.71484375,
+  rssMiB: 82.359375,
+  peakRSSMiB: 82.359375,
+  postGCRSSMiB: 82.046875,
+  pending: 0
+}
+{
+  version: '33',
+  n: 2500,
+  count: 2500,
+  batches: 79,
+  seconds: 10.432834431,
+  rate: 239.6280719812374,
+  cpuMsPerMessage: 3.646868,
+  certBytesPerMessage: 1368.758,
+  wireBytesPerMessage: 4936,
+  totalBytesPerMessage: 6304.758,
+  rssStartMiB: 40.7109375,
+  rssMiB: 82.55859375,
+  peakRSSMiB: 82.55859375,
+  postGCRSSMiB: 82.75,
+  pending: 0
+}
+{
+  version: '32',
+  n: 2500,
+  count: 2500,
+  batches: 2500,
+  seconds: 18.966362939,
+  rate: 131.81230413235002,
+  cpuMsPerMessage: 5.8177252,
+  certBytesPerMessage: 4730,
+  wireBytesPerMessage: 4936,
+  totalBytesPerMessage: 9666,
+  rssStartMiB: 41.21484375,
+  rssMiB: 68.44921875,
+  peakRSSMiB: 68.828125,
+  postGCRSSMiB: 68.44921875,
+  pending: 0
+}
+{
+  '32': {
+    rate: 142.57861302365222,
+    cpuMsPerMessage: 5.7567728,
+    certBytesPerMessage: 4730,
+    wireBytesPerMessage: 4936,
+    totalBytesPerMessage: 9666,
+    peakRSSMiB: 69.25390625,
+    postGCRSSMiB: 68.896484375
+  },
+  '33': {
+    rate: 251.8600251020764,
+    cpuMsPerMessage: 3.5045235999999997,
+    certBytesPerMessage: 1368.758,
+    wireBytesPerMessage: 4936,
+    totalBytesPerMessage: 6304.758,
+    peakRSSMiB: 82.458984375,
+    postGCRSSMiB: 82.3984375
+  }
+}

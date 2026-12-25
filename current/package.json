@@ -1,0 +1,21 @@
+{
+  "name": "mdt-pqc-messenger",
+  "version": "3.3.0",
+  "private": true,
+  "type": "module",
+  "description": "MDT-PQC: laboratório de criptografia temporal híbrida, experimental e não auditado",
+  "engines": {
+    "node": ">=24.7.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "demo": "node src/demo.js",
+    "test": "node --test",
+    "bench": "node benchmark/compare.mjs",
+    "stability": "node benchmark/million.mjs 10000 4",
+    "million": "node benchmark/million.mjs 1000000 8",
+    "million:bounded": "node benchmark/bounded.mjs 1000000 8",
+    "bench:pool": "node benchmark/pool.mjs",
+    "bench:replay": "node benchmark/memory-replay.mjs"
+  }
+}

@@ -1,0 +1,61 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> mdt-pqc-messenger@3.3.0 test
+> node --test
+
+✔ RFC 6238 SHA256 vectors (3.261851ms)
+✔ equal temporal roots rejected (1.858618ms)
+✔ independent root outputs (3.016331ms)
+✔ 32-key batch: every slot distinct and consumed (147.882241ms)
+✔ batch metadata inspection and bounded sizes (6.826116ms)
+✔ Merkle leaf modification rejected (2.43124ms)
+✔ Merkle leaf order modification rejected (2.497549ms)
+✔ dual root signatures required (3.699169ms)
+✔ root mutation rejected (1.72674ms)
+✔ truncated or trailing batch rejected (3.008549ms)
+✔ scope sender substitution rejected (4.155696ms)
+✔ scope recipient substitution rejected (1.967091ms)
+✔ scope context substitution rejected (2.453022ms)
+✔ unknown sender rejected (0.697601ms)
+✔ prekey issuer cap (25.80097ms)
+✔ invalid slot rejected (4.635258ms)
+✔ duplicate batch install refused (18.799691ms)
+✔ two independent senders cannot reuse recipient prekey (5.030052ms)
+✔ empty unicode and max plaintext (17.445432ms)
+✔ packet replay rejected (3.928033ms)
+✔ packet tamper rejected and key not consumed (5.355232ms)
+✔ 200 random packet mutations rejected (51.231414ms)
+✔ invalid GCM with valid signatures leaves prekey (17.877062ms)
+✔ truncated and trailing packet rejected (5.08813ms)
+✔ wrong TOTP root rejects (4.28456ms)
+✔ wrong epoch root rejects (5.462764ms)
+✔ expired batch refused (1.692538ms)
+✔ expired packet refused (4.479233ms)
+✔ clock rollback refused (1.472156ms)
+✔ root rotation invalidates old batch and old packet (10.292184ms)
+✔ rotation cannot reuse roots or skip generation (1.578196ms)
+✔ receiver restart cannot recreate old one-time private key (7.017374ms)
+✔ AXIOM exact binary (5.895025ms)
+✔ bucket expiry never removes live replay (0.242956ms)
+✔ SQLite persistent across reopen (2.143827ms)
+✔ pool parallel reservation and backpressure (231.800991ms)
+✔ pool coordinated rotation when idle (173.530402ms)
+✔ pool close rejects new jobs (64.131113ms)
+✔ TOTP six digits are independently required by AEAD even with other inputs fixed (10.29636ms)
+✔ supplied roots copied rather than aliased (12.677194ms)
+✔ clock skew bounded and future packet rejected (6.575008ms)
+✔ expired slot cannot be reserved even if batch cached (5.119137ms)
+✔ cache cap never discards unexpired batch tombstone (14.47419ms)
+✔ bucket replay cap fails closed (0.260983ms)
+✔ certificate validity exact boundaries (7.149002ms)
+✔ receiver context mismatch cannot consume private slot (8.565514ms)
+✔ actual receiver durable replay survives endpoint restart (24.518861ms)
+✔ pool rejects rotation while jobs exist, then rotates after drain (117.511841ms)
+ℹ tests 48
+ℹ suites 0
+ℹ pass 48
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1262.100379

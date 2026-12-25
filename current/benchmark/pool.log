@@ -1,0 +1,27 @@
+{
+  workers: 1,
+  count: 512,
+  seconds: 4.806594926,
+  rate: 106.5203138359906,
+  sealRate: 146.70271919610283,
+  peakSampleRSSMiB: 92.4375,
+  pending: 0
+}
+{
+  workers: 2,
+  count: 512,
+  seconds: 3.798457399000001,
+  rate: 134.79156041997243,
+  sealRate: 231.1049087047319,
+  peakSampleRSSMiB: 129.73046875,
+  pending: 0
+}
+{
+  workers: 4,
+  count: 512,
+  seconds: 2.825078391000001,
+  rate: 181.23390898854524,
+  sealRate: 374.7594366475614,
+  peakSampleRSSMiB: 178.12890625,
+  pending: 0
+}
