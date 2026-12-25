@@ -1,0 +1,1 @@
+{"name":"mdt-pqc-research","version":"4.0.0-alpha.1","private":true,"type":"module","engines":{"node":">=24.7.0"},"scripts":{"test":"node --test","bench":"node benchmark/bench.mjs","million":"node benchmark/bench.mjs 1000000 4"}}

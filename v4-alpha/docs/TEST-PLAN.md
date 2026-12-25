@@ -1,0 +1,7 @@
+# Verification gates
+
+Run npm test for historical Ultra regressions and v4 session tests. The mutation exercise uses 5,000 random malformed inputs/bit flips, not a coverage-guided fuzzer or a formal proof. The 72 test cases cover RFC6238 vectors, independent roots, signature tampering, KEM response tampering, confirmation, identity substitution, profile binding, replay, expiry, invalid clocks, skipped keys, bounded queue and durable historical replay state. They do not establish security against all attackers.
+
+Run node benchmark/bench.mjs N WORKERS PROFILE OUTPUT to reproduce. Use a separate fresh process for each profile, record machine, CPU and RSS. Max sample latency includes scheduling; not a p95/p99 study. Use 100000000 only on an adequately provisioned runner: no 100M or 72h results have been recorded here. The 1M benchmark is a synthetic stream of 256-byte payloads with byte-for-byte verification and multiple separate conversations; no real-world network throughput claims. Clock and identity provisioning are synthetic. Native Rust implementation and machine-checked security proof remain future work, not simulated results.
+
+Next: explicit distributed rekey and loss/recovery tests, formal model, deterministic adversarial state machine, authenticated transport and network serialization, coverage-guided fuzzing, sanitizer runs, memory/side-channel tests, 72h soak, 100M operations, independent review. Preserve old releases and do not relabel alpha as production.

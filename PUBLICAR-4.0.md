@@ -1,0 +1,2 @@
+# Publicação MDT-PQC 4.0.0-alpha.1
+Descompacte o ZIP e arraste **v4-alpha**, **archives** e **.github** para https://github.com/MDT-PQC/mdt-pqc/upload/main. Não substitua `current/`, que preserva a versão 3.3; o arquivo ZIP antigo não deve ser alterado. O workflow da versão alfa é independente. Depois do commit, crie uma pre-release `v4.0.0-alpha.1`, vinculando o ZIP de archives. Não declare auditoria ou segurança de produção.

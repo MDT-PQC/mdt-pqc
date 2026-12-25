@@ -1,0 +1,26 @@
+{
+  "mode": "ultra",
+  "requested": 10000,
+  "processed": 10000,
+  "errors": 0,
+  "workers": 4,
+  "seconds": 8.900075226,
+  "msgPerSec": 1123.5860086650464,
+  "cpuSeconds": 36.859889,
+  "cpuPercent": 414.1525556134664,
+  "peakSampledRssMiB": 179.37109375,
+  "maxWorkerSampledHeapMiB": 15.272918701171875,
+  "avgDataPacketBytes": 4936,
+  "handshakes": 316,
+  "sumHandshakeMs": 3664.041997000005,
+  "maxMessageMs": 46.080397999999946,
+  "payloadBytes": 256,
+  "environment": {
+    "node": "v24.24.0",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "availableParallelism": 9,
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "notes": "In-process synthetic full seal/open, separate conversations; fresh session handshake included in elapsed time; packet size excludes handshake and prekey transport. Fixed simulated clock; no network/disk. RSS sampled, not absolute maximum."
+}

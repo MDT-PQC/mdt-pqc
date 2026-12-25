@@ -1,0 +1,4 @@
+# MDT-PQC 4.0 alfa
+Protótipo de pesquisa. Mantém TOTP independente e quatro pilares; implementa dois novos perfis de sessão direcional além do Ultra legado. Balanceado: 256 mensagens/sessão; Performance: 4096. Ambos exigem nova troca ML-KEM + X25519 autenticada ao atingir limite ou 60 segundos, sem renovação distribuída automática. A chave de cada mensagem é distinta, mas a assinatura e encapsulamento são por sessão. Não equivale à segurança por mensagem do Ultra.
+
+Use Node.js 24.7 ou superior; npm test; npm run million. Não use para comunicações sensíveis. Sem auditoria independente, Rust ou prova formal. O benchmark exclui rede e disco; veja os arquivos JSON e SECURITY.md. Dados persistentes da sessão não são suportados; após reinício é necessário novo handshake. Os segredos de identidade e raízes iniciais exigem provisionamento externo confiável.
