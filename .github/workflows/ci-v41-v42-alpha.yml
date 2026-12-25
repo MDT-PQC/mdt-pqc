@@ -1,0 +1,53 @@
+name: MDT-PQC 4.1 and 4.2 research CI
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'archives/v4.1-alpha/**'
+      - 'archives/MDT-PQC-v4.2.0-alpha.1/**'
+      - '.github/workflows/ci-v41-v42-alpha.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'archives/v4.1-alpha/**'
+      - 'archives/MDT-PQC-v4.2.0-alpha.1/**'
+      - '.github/workflows/ci-v41-v42-alpha.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  v41:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: archives/v4.1-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --version
+      - run: npm test
+      - run: npm run verify
+  v42-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container: debian:trixie
+    steps:
+      - name: Install native test prerequisites
+        run: apt-get update && apt-get install -y --no-install-recommends ca-certificates git gcc make libssl-dev openssl rustc cargo python3
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Toolchain versions
+        run: |
+          openssl version
+          rustc --version
+          cargo --version
+      - name: Build and test native core
+        working-directory: archives/MDT-PQC-v4.2.0-alpha.1
+        run: bash scripts/validate.sh
+# Candidate Tamarin and ProVerif models are not yet verified by this workflow.
